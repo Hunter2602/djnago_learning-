@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Home</title>
+		<style>
+			/* Basic reset */
+			*{box-sizing:border-box;margin:0;padding:0}
+			body{font-family:Arial,Helvetica,sans-serif;line-height:1.4;color:#333}
+
+			/* Navbar */
+			.navbar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#0b5;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+			.navbar .left{display:flex;align-items:center;gap:18px}
+			.logo{display:flex;align-items:center;gap:10px}
+			.logo img{height:42px;width:auto;border-radius:6px}
+			.brand{font-weight:700;color:#fff;font-size:1.1rem}
+
+			.nav-links{display:flex;gap:14px}
+			.nav-links a{color:#fff;text-decoration:none;padding:8px 10px;border-radius:6px;transition:background .15s}
+			.nav-links a:hover{background:rgba(255,255,255,0.12)}
+
+			.search-form{display:flex;align-items:center}
+			.search-input{padding:8px 10px;border-radius:20px;border:0;outline:0;width:200px}
+			.search-btn{margin-left:8px;padding:8px 12px;border-radius:20px;border:0;background:#084; color:#fff;cursor:pointer}
+
+			/* Main image area */
+			.hero{max-width:1000px;margin:26px auto;padding:0 18px}
+			.hero .bulibul{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 4px 16px rgba(0,0,0,.08)}
+
+			/* Footer */
+			footer{margin-top:36px;padding:18px;background:#f6f6f6;text-align:center;color:#666}
+
+			/* Responsive */
+			@media (max-width:640px){
+				.nav-links{display:none}
+				.search-input{width:110px}
+			}
+		</style>
+	</head>
+	<body>
+
+		<header class="navbar">
+			<div class="left">
+				<div class="logo">
+					<img src="/static/image/Gemini_Generated_Image_2bti6s2bti6s2bti.png" alt="Logo">
+					<div class="brand">MyProject</div>
+				</div>
+
+				<nav class="nav-links" aria-label="Main navigation">
+					<a href="#">Home</a>
+					<a href="#contact">Contact</a>
+					<a href="#gallery">Gallery</a>
+				</nav>
+			</div>
+
+			<form class="search-form" role="search" action="#" method="get">
+				<input class="search-input" type="search" name="q" placeholder="Search...">
+				<button class="search-btn" type="submit">Search</button>
+			</form>
+		</header>
+
+		<main class="hero">
+			<!-- "bulibul" image placed below the menu bar as requested -->
+			<img class="bulibul" src="/static/image/IMG_7904.jpg" alt="Bulibul Image">
+		</main>
+		{% for n in Services %}
+		<div style="margin:20px; padding:10px; border:1px solid #ccc; border-radius:8px;">
+			<h2>{{ n.service_title}}</h2>
+			<p>{{ n.service_desc }}</p>
+		</div>
+		{% endfor %}
+		<div style="text-align:center; margin:30px;">
+        {% for n in EnquiryDetails %}
+		<div style="margin:20px; padding:10px; border:1px solid #ccc; border-radius:8px;">
+			<h1>hello enquity department</h1>
+			<h2>{{ n.name}}</h2>
+			<p>{{ n.email }}</p>
+			<p>{{ n.phone }}</p>
+			<p>{{ n.website }}</p>
+			<p>{{ n.message }}</p>
+			{% if n.image %}
+			<img src="{{ n.image.url }}" alt="Enquiry Image" style="max-width:200px; height:auto; margin-top:10px; border-radius:6px;">
+			{% endif %}
+		</div>
+		{% endfor %}
+		</div>
+
+		<footer>
+			<p>&copy; 2025 MyProject — Footer section</p>
+		</footer>
+
+	</body>
+</html>
+
